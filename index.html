@@ -426,7 +426,6 @@ $('#pExisting').onclick=()=>{$('#kSub').textContent='El código '+cur.code+' que
 $('#kQ').addEventListener('input',renderPick);
 $('#kCancel').onclick=()=>$('#dlgPick').close();
 
-/* ---- Almacenes, plano y zonas ---- */
 const ZONAS_ARRIBA=[{"n":1,"x":5.71,"y":81.15,"w":10.13,"h":5.18},{"n":2,"x":5.71,"y":68.3,"w":5.34,"h":12.36},{"n":3,"x":5.71,"y":55.8,"w":5.34,"h":12.02},{"n":4,"x":5.71,"y":42.33,"w":5.34,"h":12.98},{"n":5,"x":5.71,"y":29.42,"w":5.34,"h":12.43},{"n":6,"x":5.71,"y":15.06,"w":5.34,"h":13.88},{"n":7,"x":5.71,"y":9.88,"w":18.78,"h":4.7},{"n":8,"x":25.23,"y":9.88,"w":17.5,"h":4.7},{"n":9,"x":43.37,"y":9.88,"w":18.97,"h":4.7},{"n":10,"x":89.69,"y":37.78,"w":5.16,"h":13.6},{"n":11,"x":89.69,"y":51.86,"w":5.16,"h":14.43},{"n":12,"x":71.92,"y":82.73,"w":22.56,"h":3.66},{"n":13,"x":49.63,"y":82.73,"w":21.64,"h":3.66},{"n":14,"x":27.16,"y":82.73,"w":21.82,"h":3.66},{"n":15,"x":52.49,"y":46.48,"w":25.69,"h":9.67},{"n":16,"x":25.14,"y":46.48,"w":26.7,"h":9.67},{"n":17,"x":25.14,"y":36.33,"w":26.7,"h":9.67},{"n":18,"x":52.49,"y":36.4,"w":25.69,"h":9.6}];
 const ZONAS_ABAJO=[{"n":1,"x":27.99,"y":83.69,"w":16.99,"h":6.15},{"n":2,"x":9.77,"y":83.69,"w":17.58,"h":6.15},{"n":3,"x":9.77,"y":46.88,"w":3.26,"h":35.94},{"n":4,"x":9.77,"y":8.01,"w":3.26,"h":37.99},{"n":5,"x":13.61,"y":8.01,"w":13.61,"h":7.32},{"n":6,"x":27.8,"y":8.01,"w":15.43,"h":7.32},{"n":7,"x":43.82,"y":8.01,"w":17.25,"h":7.32},{"n":8,"x":61.72,"y":83.69,"w":28.52,"h":6.15},{"n":9,"x":36.85,"y":63.28,"w":13.8,"h":6.84},{"n":10,"x":21.94,"y":63.28,"w":14.26,"h":6.84},{"n":11,"x":21.94,"y":39.16,"w":14.26,"h":6.84},{"n":12,"x":21.94,"y":31.35,"w":14.26,"h":6.84},{"n":13,"x":36.85,"y":31.35,"w":13.8,"h":6.84},{"n":14,"x":36.85,"y":39.16,"w":13.8,"h":6.84}];
 const PLANS=[
@@ -477,7 +476,6 @@ function mountPlan(box,pid,o){
   wrap.append(img,ov);box.append(wrap);drawZones(ov,pid,o);return ov;
 }
 
-/* Elegir ubicación al registrar */
 let lc=null;
 function openLoc(){
   lc=cur.loc?{plan:cur.loc.plan,zone:cur.loc.zone}:{plan:'arriba',zone:null};
@@ -576,7 +574,6 @@ $('#eReset').onclick=()=>{
   zonesByPlan[ed.plan]=defZones(planById(ed.plan));saveZones();ed.sel=null;renderEdit();
 };
 
-/* ---- Buscar producto y ficha ---- */
 let codeTarget='add',sr={plan:'arriba',zone:null};
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function srShow(view){
@@ -648,7 +645,6 @@ $('#srMenu').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
 $('#fiClose').onclick=()=>$('#dlgFicha').close();
 $('#fiAdd').onclick=()=>{const c=$('#fiAdd').dataset.c;$('#dlgFicha').close();$('#dlgFind').close();codeTarget='add';openProd(c)};
 
-/* Leer el texto impreso de la etiqueta (OCR). Solo se carga si se usa. */
 const TESS_URL='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
 const LANG_URL='https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int';
 let tessP=null,ocrWorker=null,ocrRun=0;
@@ -732,7 +728,7 @@ $('#manual').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault
 $('#cancelProd').onclick=()=>$('#dlgProd').close();
 $('#minus').onclick=()=>{$('#pQty').value=Math.max(1,(parseInt($('#pQty').value)||1)-1)};
 $('#plus').onclick=()=>{$('#pQty').value=(parseInt($('#pQty').value)||0)+1};
-/* ---- Conexión con Supabase (datos compartidos) ---- */
+
 const SUPA_URL='https://weyjmkgmkykfahxxvchd.supabase.co';
 const SUPA_KEY='sb_publishable_H1HMJ8_AJyvBPQYSIWO0NA_KM_s_V6X';
 let sb=null,me='',loaded=false,pendingReload=false,rtTimer=0,rtChan=null,zSnap={},zTimer=0,zPending=false,fotoCache={},impData=null;
@@ -815,7 +811,6 @@ async function fotoUrl(path){
 }
 $('#fiFoto').onerror=function(){this.hidden=true};
 
-/* Sesión */
 async function enter(s){
   me=(s&&s.user&&s.user.email)||'';
   hideGate();$('#who').textContent=me;
@@ -852,7 +847,6 @@ $('#gForm').addEventListener('submit',async e=>{
 });
 $('#btnOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}leave()};
 
-/* Guardar un producto (nuevo o existente) */
 $('#fProd').addEventListener('submit',async e=>{
   e.preventDefault();
   const n=parseInt($('#pQty').value);
@@ -889,7 +883,6 @@ $('#fProd').addEventListener('submit',async e=>{
   }finally{btn.disabled=false}
 });
 
-/* Exportar copia de seguridad */
 $('#btnExp').onclick=async()=>{
   if(!sb||!me)return;
   try{
@@ -902,7 +895,6 @@ $('#btnExp').onclick=async()=>{
   }catch(e){toast(msgErr(e))}
 };
 
-/* Importar los datos de la versión anterior (.json) */
 function impCode(o,i){return 'INT-'+String(o.cod||(i+1)).padStart(3,'0')}
 function dataUrlToBlob(u){
   const m=/^data:([^;,]+)?(;base64)?,(.*)$/.exec(u);if(!m)throw new Error('foto');
